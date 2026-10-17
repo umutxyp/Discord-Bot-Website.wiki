@@ -86,7 +86,6 @@ For a production build, run `npm run build` and then `npm run start`. The full w
 | [Deployment](Deployment) | Vercel, a Node.js server or VPS, keeping it running, a reverse proxy, and updating. |
 | [Troubleshooting](Troubleshooting) | Real problems you may hit, with fixes, and an FAQ. |
 | [Contributing](Contributing) | How to contribute, the code style the repo uses, and how to report bugs and security issues. |
-| [Türkçe Rehber](Turkce-Rehber) | A short guide in Turkish. |
 
 ---
 
