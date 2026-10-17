@@ -37,11 +37,13 @@ Steps:
 
 Every push to the connected branch triggers a new deployment.
 
+> **Note:** Vercel no longer builds with Node.js 20 (since 2026-10-01). You do not need to change anything for this: `package.json` sets `"engines": { "node": ">=22" }`, and Vercel uses that field instead of the project's **Node.js Version** setting, so it builds with the newest Node.js version Vercel supports. See [Troubleshooting](Troubleshooting#a-vercel-deployment-fails-because-of-the-nodejs-version) if a deployment still fails.
+
 ---
 
 ## Option 2: Node.js server or VPS
 
-Any machine with **Node.js 18.18 or newer** can run the site with the repo's own scripts.
+Any machine with **Node.js 22 or newer** can run the site with the repo's own scripts.
 
 ### 1. Install and build
 
@@ -107,6 +109,8 @@ npm install
 npm run build
 pm2 restart beatra-site   # or stop and start `npm run start` again
 ```
+
+> **Note:** The site needs Node.js 22 or newer (the `engines` field in `package.json`). Run `node -v` on the server before you update: on an older version `npm install` only prints an `EBADENGINE` warning and carries on, so upgrade Node.js first.
 
 > **Note:** The repository has no `package-lock.json`, so `npm install` on the server may resolve newer patch or minor versions than on your machine. Committing your own lock file in your fork keeps them identical.
 

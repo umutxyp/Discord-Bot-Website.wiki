@@ -14,7 +14,7 @@ This page lists every setting in the code, with its default value and where it i
 | `src/resources/custom.css` | Global CSS overrides, including font scaling |
 | `next.config.js` | Next.js options: strict mode, Sass, remote images, build warnings |
 | `src/app/[locale]/layout.jsx` | Page metadata: titles, canonical, `hreflang`, Open Graph, Twitter card, icons |
-| `package.json` | npm scripts and dependency versions |
+| `package.json` | npm scripts, dependency versions and the required Node.js version (`engines`) |
 
 ---
 
@@ -168,6 +168,6 @@ A few settings are constants inside components rather than in `resources/`:
 | `start` | `next start` |
 | `lint` | `next lint` |
 
-Package name `beatra`, version `2.0.0`, `"private": true`.
+Package name `beatra`, version `2.0.0`, `"private": true`, and `"engines": { "node": ">=22" }` (the site needs Node.js 22 or newer; see [Installation](Installation#requirements)).
 
 > **Note:** `next dev` and `next start` listen on port **3000** by default. That is Next.js behavior, not a repo setting. Change it with `-p`, for example `npm run start -- -p 8080`. Next.js also honors a `PORT` environment variable (`PORT=8080 npm run start`), which many hosts set for you; the repo's own code still reads no environment variables.

@@ -8,7 +8,7 @@ Problems you are likely to meet when running or changing this site, and how to f
 
 ### `npm install` or `npm run dev` fails right away
 
-**Cause:** Node.js is too old. Next.js 15 needs Node.js **18.18 or newer**. `package.json` has no `engines` field of its own, so npm does not stop the install: at most it prints `EBADENGINE` warnings for some packages and carries on.
+**Cause:** Node.js is too old. The site needs Node.js **22 or newer**: `package.json` sets `"engines": { "node": ">=22" }`. npm still does not stop the install on an older version: it prints an `EBADENGINE` warning and carries on (it refuses only when `engine-strict` is turned on).
 
 **Fix:**
 
@@ -16,7 +16,13 @@ Problems you are likely to meet when running or changing this site, and how to f
 node -v
 ```
 
-If the version is lower than 18.18, install a current LTS release (see [Installation](Installation#step-1-install-nodejs)), delete `node_modules`, and run `npm install` again.
+If the version is lower than 22, install a current LTS release (see [Installation](Installation#step-1-install-nodejs)), delete `node_modules`, and run `npm install` again.
+
+### A Vercel deployment fails because of the Node.js version
+
+**Cause:** Vercel stopped building with Node.js 20 on 2026-10-01, after Node.js 20 reached its end of life in April 2026. New deployments of a project whose **Node.js Version** setting is still 20.x fail.
+
+**Fix:** make sure your copy has the current `package.json`, which sets `"engines": { "node": ">=22" }`. Vercel uses that field instead of the project setting. If your fork is older, update it from the original repository or add the field yourself. You can also set **Project Settings → Build and Deployment → Node.js Version** to 22.x or 24.x. Then redeploy.
 
 ### Port 3000 is already in use
 
@@ -180,7 +186,7 @@ Yes. It is MIT licensed. Follow the [rebranding checklist](Customization#rebrand
 Not as it is. The language redirect lives in `src/middleware.js`, which needs a Next.js server or a host that runs Next.js middleware (such as Vercel).
 
 **Which Node.js version should I use?**
-18.18 or newer. A current LTS release is a safe choice.
+22 or newer, as set by the `engines` field in `package.json`. A current LTS release is a safe choice.
 
 **How do I change the price shown on a plan?**
 Edit `price` for that plan in `premium.categories` in every dictionary. The "/ month" suffix is `premium.perMonth`.

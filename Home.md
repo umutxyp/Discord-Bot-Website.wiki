@@ -37,14 +37,14 @@ Every page exists in **seven languages**: English, Turkish, Spanish, Portuguese,
 
 | Area | Technology (from `package.json`) |
 | --- | --- |
-| Framework | Next.js `^15.5.4` with the App Router |
+| Framework | Next.js `^15.5.24` with the App Router |
 | UI runtime | React `^18.3.1` and React DOM `^18.3.1` |
-| Design system | `@once-ui-system/core` `^1.7.12` |
+| Design system | `@once-ui-system/core` `^1.8.0` |
 | Styling | Once UI tokens, Sass `^1.77.6`, and `src/resources/custom.css` |
 | Icons | `react-icons` `^5.6.0` (Heroicons 2 and Font Awesome 6 sets) |
-| Images | `sharp` `^0.34.5` for Next.js image handling |
+| Images | `sharp` `^0.35.5` for Next.js image handling |
 | Languages | `en`, `tr`, `es`, `pt`, `fr`, `de`, `ru` |
-| Node.js | 18.18 or newer |
+| Node.js | 22 or newer (`engines` field: `>=22`) |
 | License | MIT |
 
 ---
@@ -53,7 +53,7 @@ Every page exists in **seven languages**: English, Turkish, Spanish, Portuguese,
 
 ![Four commands from clone to localhost](images/quick-start.png)
 
-You need **Node.js 18.18 or newer** and **npm**.
+You need **Node.js 22 or newer** and **npm**.
 
 1. Download the code:
    ```bash

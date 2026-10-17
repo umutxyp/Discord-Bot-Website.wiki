@@ -10,7 +10,7 @@ This page takes you from an empty machine to the Beatra website running at `http
 
 | Requirement | Version / notes |
 | --- | --- |
-| **Node.js** | **18.18 or newer** (stated in the README). `package.json` has no `engines` field, so npm will not stop you on an older version, but Next.js 15 needs at least 18.18. A current LTS release is a safe choice. |
+| **Node.js** | **22 or newer**. `package.json` sets `"engines": { "node": ">=22" }`, and the README says the same. (`sharp` 0.35 alone needs 20.9 or newer; the project asks for 22 because Node.js 20 reached its end of life in April 2026 and Vercel no longer builds with it.) On an older version npm only prints an `EBADENGINE` warning and installs anyway (it refuses only when `engine-strict` is turned on), so check `node -v` first. A current LTS release is a safe choice. |
 | **npm** | Comes with Node.js. The README and all commands in this wiki use npm. |
 | **Git** | Optional. You can also download the code as a ZIP file from GitHub. |
 | **Internet access** | Needed for `npm install`, and also during `npm run dev` / `npm run build`, because the fonts are loaded with `next/font/google` (Outfit, Inter and JetBrains Mono). |
@@ -22,12 +22,12 @@ These are the exact ranges from `package.json`:
 
 | Package | Range | Used for |
 | --- | --- | --- |
-| `next` | `^15.5.4` | Framework, routing, middleware, metadata, build |
+| `next` | `^15.5.24` | Framework, routing, middleware, metadata, build |
 | `react`, `react-dom` | `^18.3.1` | UI runtime |
-| `@once-ui-system/core` | `^1.7.12` | Layout components, theme, `StylePanel`, icons provider |
+| `@once-ui-system/core` | `^1.8.0` | Layout components, theme, `StylePanel`, icons provider |
 | `react-icons` | `^5.6.0` | Icon set registered in `src/resources/icons.js` |
 | `sass` | `^1.77.6` | Sass support for Once UI styles |
-| `sharp` | `^0.34.5` | Image processing for Next.js |
+| `sharp` | `^0.35.5` | Image processing for Next.js |
 | `classnames` | `^2.5.1` | Joining font class names in the layout |
 
 > **Note:** The repository does not include a `package-lock.json`. The first `npm install` creates one on your machine. If you keep your own fork, committing that lock file makes later installs reproducible.
@@ -43,7 +43,7 @@ node -v
 npm -v
 ```
 
-If `node -v` prints `v18.18.0` or higher, skip to Step 2.
+If `node -v` prints `v22.0.0` or higher, skip to Step 2.
 
 ### Windows
 
